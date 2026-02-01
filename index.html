@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ignatius Salary Manager</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #4cc9f0;
+            --success: #4ade80;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --glass: rgba(255, 255, 255, 0.1);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: var(--light);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            text-shadow: 0 0 15px rgba(76, 201, 240, 0.7);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            background: linear-gradient(to right, var(--accent), var(--primary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px rgba(67, 97, 238, 0.3);
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            color: #cbd5e1;
+            margin-top: 5px;
+        }
+        
+        .app-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        @media (max-width: 900px) {
+            .app-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+        
+        .card-title {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card-title i {
+            text-shadow: 0 0 10px rgba(76, 201, 240, 0.7);
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        .input-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+        
+        .input-field {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.2);
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .input-field:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(76, 201, 240, 0.2);
+        }
+        
+        .salary-breakdown {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .breakdown-item {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 12px;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .breakdown-label {
+            font-size: 0.9rem;
+            color: #94a3b8;
+        }
+        
+        .breakdown-value {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-top: 5px;
+            color: var(--light);
+        }
+        
+        .breakdown-value.net {
+            color: var(--success);
+            text-shadow: 0 0 10px rgba(74, 222, 128, 0.3);
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(67, 97, 238, 0.3);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .plan-item {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .plan-item-info h4 {
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+        
+        .plan-item-info p {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+        
+        .plan-amount {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--light);
+        }
+        
+        .plan-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .plan-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .plan-btn:hover {
+            background: var(--primary);
+            transform: scale(1.1);
+        }
+        
+        .total-plan {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+        
+        .total-plan-value {
+            color: var(--success);
+            text-shadow: 0 0 10px rgba(74, 222, 128, 0.3);
+        }
+        
+        .glow {
+            position: relative;
+        }
+        
+        .glow::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--primary), var(--accent), var(--secondary), var(--primary));
+            border-radius: 22px;
+            z-index: -1;
+            filter: blur(10px);
+            opacity: 0.3;
+            transition: opacity 0.3s;
+        }
+        
+        .card.glow:hover::before {
+            opacity: 0.6;
+        }
+        
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--success);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: transform 0.5s, opacity 0.5s;
+            z-index: 1000;
+        }
+        
+        .notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-top: 20px;
+        }
+        
+        .empty-plans {
+            text-align: center;
+            padding: 40px 20px;
+            color: #94a3b8;
+        }
+        
+        .empty-plans i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+        
+        .tax-info {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            margin-top: 5px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-chart-line logo-icon"></i>
+                <h1>Ignatius Salary Manager</h1>
+            </div>
+            <p class="tagline">Professional salary calculation and financial planning made simple</p>
+        </header>
+        
+        <main class="app-container">
+            <section class="card glow">
+                <h2 class="card-title"><i class="fas fa-calculator"></i> Salary Calculator</h2>
+                
+                <div class="input-group">
+                    <label class="input-label">Gross Annual Salary ($)</label>
+                    <input type="number" id="grossSalary" class="input-field" placeholder="Enter your annual salary" value="75000">
+                    <div class="tax-info">Based on standard US tax brackets</div>
+                </div>
+                
+                <div class="input-group">
+                    <label class="input-label">State</label>
+                    <select id="state" class="input-field">
+                        <option value="0">Federal Only (No State Tax)</option>
+                        <option value="0.05">California (9.3%)</option>
+                        <option value="0.06">New York (6.85%)</option>
+                        <option value="0.0575">Texas (No State Income Tax)</option>
+                        <option value="0.053">Florida (No State Income Tax)</option>
+                        <option value="0.0495">Illinois (4.95%)</option>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label class="input-label">Retirement Contribution (%)</label>
+                    <input type="range" id="retirement" class="input-field" min="0" max="20" value="10">
+                    <div style="display: flex; justify-content: space-between;">
+                        <span>0%</span>
+                        <span id="retirementValue">10%</span>
+                        <span>20%</span>
+                    </div>
+                </div>
+                
+                <button id="calculateBtn" class="btn btn-primary">
+                    <i class="fas fa-calculator"></i> Calculate Net Salary
+                </button>
+                
+                <div class="salary-breakdown">
+                    <div class="breakdown-item">
+                        <div class="breakdown-label">Gross Annual</div>
+                        <div class="breakdown-value" id="grossAnnual">$75,000.00</div>
+                    </div>
+                    <div class="breakdown-item">
+                        <div class="breakdown-label">Federal Tax</div>
+                        <div class="breakdown-value" id="federalTax">$12,000.00</div>
+                    </div>
+                    <div class="breakdown-item">
+                        <div class="breakdown-label">State Tax</div>
+                        <div class="breakdown-value" id="stateTax">$0.00</div>
+                    </div>
+                    <div class="breakdown-item">
+                        <div class="breakdown-label">Retirement</div>
+                        <div class="breakdown-value" id="retirementAmount">$7,500.00</div>
+                    </div>
+                    <div class="breakdown-item" style="grid-column: span 2;">
+                        <div class="breakdown-label">Net Annual Salary</div>
+                        <div class="breakdown-value net" id="netAnnual">$55,500.00</div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="card glow">
+                <h2 class="card-title"><i class="fas fa-chart-pie"></i> Financial Plan Manager</h2>
+                
+                <div class="input-group">
+                    <label class="input-label">Plan Name</label>
+                    <input type="text" id="planName" class="input-field" placeholder="e.g., Vacation, New Car, House">
+                </div>
+                
+                <div class="input-group">
+                    <label class="input-label">Amount ($)</label>
+                    <input type="number" id="planAmount" class="input-field" placeholder="Enter amount needed">
+                </div>
+                
+                <div class="input-group">
+                    <label class="input-label">Priority</label>
+                    <select id="planPriority" class="input-field">
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+                
+                <button id="addPlanBtn" class="btn btn-primary">
+                    <i class="fas fa-plus-circle"></i> Add to Financial Plan
+                </button>
+                
+                <div id="plansContainer">
+                    <div class="empty-plans">
+                        <i class="fas fa-chart-pie"></i>
+                        <h3>No Financial Plans Yet</h3>
+                        <p>Add your first financial goal above to get started</p>
+                    </div>
+                </div>
+                
+                <div class="total-plan">
+                    <span>Total Plans Value:</span>
+                    <span class="total-plan-value" id="totalPlans">$0.00</span>
+                </div>
+            </section>
+        </main>
+        
+        <div id="notification" class="notification">
+            <i class="fas fa-check-circle"></i>
+            <span>Calculation completed successfully!</span>
+        </div>
+        
+        <footer>
+            <p>Ignatius Salary Manager &copy; 2023 | Professional Financial Planning Tool</p>
+            <p>All calculations are estimates. Consult a financial advisor for personalized advice.</p>
+        </footer>
+    </div>
+
+    <script>
+        // DOM Elements
+        const grossSalaryInput = document.getElementById('grossSalary');
+        const stateSelect = document.getElementById('state');
+        const retirementSlider = document.getElementById('retirement');
+        const retirementValue = document.getElementById('retirementValue');
+        const calculateBtn = document.getElementById('calculateBtn');
+        
+        // Plan manager elements
+        const planNameInput = document.getElementById('planName');
+        const planAmountInput = document.getElementById('planAmount');
+        const planPrioritySelect = document.getElementById('planPriority');
+        const addPlanBtn = document.getElementById('addPlanBtn');
+        const plansContainer = document.getElementById('plansContainer');
+        const totalPlansElement = document.getElementById('totalPlans');
+        
+        // Salary breakdown elements
+        const grossAnnualElement = document.getElementById('grossAnnual');
+        const federalTaxElement = document.getElementById('federalTax');
+        const stateTaxElement = document.getElementById('stateTax');
+        const retirementAmountElement = document.getElementById('retirementAmount');
+        const netAnnualElement = document.getElementById('netAnnual');
+        
+        // Notification element
+        const notification = document.getElementById('notification');
+        
+        // Financial plans array
+        let financialPlans = [];
+        
+        // Tax brackets for 2023 (simplified)
+        const taxBrackets = [
+            { min: 0, max: 11000, rate: 0.10 },
+            { min: 11001, max: 44725, rate: 0.12 },
+            { min: 44726, max: 95375, rate: 0.22 },
+            { min: 95376, max: 182100, rate: 0.24 },
+            { min: 182101, max: 231250, rate: 0.32 },
+            { min: 231251, max: 578125, rate: 0.35 },
+            { min: 578126, max: Infinity, rate: 0.37 }
+        ];
+        
+        // Initialize the app
+        function init() {
+            // Calculate initial salary
+            calculateSalary();
+            
+            // Set up event listeners
+            setupEventListeners();
+            
+            // Load any saved plans from localStorage
+            loadPlansFromStorage();
+        }
+        
+        // Set up all event listeners
+        function setupEventListeners() {
+            // Salary calculator listeners
+            grossSalaryInput.addEventListener('input', calculateSalary);
+            stateSelect.addEventListener('change', calculateSalary);
+            retirementSlider.addEventListener('input', updateRetirementValue);
+            retirementSlider.addEventListener('change', calculateSalary);
+            calculateBtn.addEventListener('click', calculateSalary);
+            
+            // Plan manager listeners
+            addPlanBtn.addEventListener('click', addPlan);
+            planNameInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') addPlan();
+            });
+            planAmountInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') addPlan();
+            });
+        }
+        
+        // Update retirement percentage display
+        function updateRetirementValue() {
+            retirementValue.textContent = `${retirementSlider.value}%`;
+        }
+        
+        // Calculate salary breakdown
+        function calculateSalary() {
+            // Get input values
+            const grossSalary = parseFloat(grossSalaryInput.value) || 0;
+            const stateTaxRate = parseFloat(stateSelect.value) || 0;
+            const retirementPercentage = parseFloat(retirementSlider.value) || 0;
+            
+            // Calculate federal tax
+            let federalTax = 0;
+            let remainingIncome = grossSalary;
+            
+            for (const bracket of taxBrackets) {
+                if (remainingIncome <= 0) break;
+                
+                const bracketSize = bracket.max - bracket.min;
+                const taxableInBracket = Math.min(remainingIncome, bracketSize);
+                
+                federalTax += taxableInBracket * bracket.rate;
+                remainingIncome -= taxableInBracket;
+            }
+            
+            // Calculate state tax
+            const stateTax = grossSalary * stateTaxRate;
+            
+            // Calculate retirement contribution
+            const retirementAmount = grossSalary * (retirementPercentage / 100);
+            
+            // Calculate net salary
+            const netSalary = grossSalary - federalTax - stateTax - retirementAmount;
+            
+            // Update display
+            grossAnnualElement.textContent = formatCurrency(grossSalary);
+            federalTaxElement.textContent = formatCurrency(federalTax);
+            stateTaxElement.textContent = formatCurrency(stateTax);
+            retirementAmountElement.textContent = formatCurrency(retirementAmount);
+            netAnnualElement.textContent = formatCurrency(netSalary);
+            
+            // Show notification
+            showNotification('Salary calculation updated successfully!');
+        }
+        
+        // Add a new financial plan
+        function addPlan() {
+            const name = planNameInput.value.trim();
+            const amount = parseFloat(planAmountInput.value);
+            const priority = planPrioritySelect.value;
+            
+            // Validate inputs
+            if (!name) {
+                showNotification('Please enter a plan name', 'warning');
+                planNameInput.focus();
+                return;
+            }
+            
+            if (!amount || amount <= 0) {
+                showNotification('Please enter a valid amount', 'warning');
+                planAmountInput.focus();
+                return;
+            }
+            
+            // Create plan object
+            const plan = {
+                id: Date.now(),
+                name,
+                amount,
+                priority,
+                date: new Date().toLocaleDateString()
+            };
+            
+            // Add to array
+            financialPlans.push(plan);
+            
+            // Save to localStorage
+            savePlansToStorage();
+            
+            // Update UI
+            renderPlans();
+            
+            // Clear inputs
+            planNameInput.value = '';
+            planAmountInput.value = '';
+            planNameInput.focus();
+            
+            // Show notification
+            showNotification(`"${name}" added to your financial plans`);
+        }
+        
+        // Delete a financial plan
+        function deletePlan(id) {
+            financialPlans = financialPlans.filter(plan => plan.id !== id);
+            savePlansToStorage();
+            renderPlans();
+            showNotification('Plan removed successfully');
+        }
+        
+        // Edit a financial plan
+        function editPlan(id) {
+            const plan = financialPlans.find(p => p.id === id);
+            if (!plan) return;
+            
+            // Prompt for new values
+            const newName = prompt('Enter new plan name:', plan.name);
+            if (newName === null) return;
+            
+            const newAmount = parseFloat(prompt('Enter new amount:', plan.amount));
+            if (isNaN(newAmount) || newAmount <= 0) {
+                showNotification('Invalid amount entered', 'warning');
+                return;
+            }
+            
+            // Update plan
+            plan.name = newName.trim();
+            plan.amount = newAmount;
+            plan.date = new Date().toLocaleDateString();
+            
+            savePlansToStorage();
+            renderPlans();
+            showNotification('Plan updated successfully');
+        }
+        
+        // Render all financial plans
+        function renderPlans() {
+            // Clear container
+            plansContainer.innerHTML = '';
+            
+            if (financialPlans.length === 0) {
+                plansContainer.innerHTML = `
+                    <div class="empty-plans">
+                        <i class="fas fa-chart-pie"></i>
+                        <h3>No Financial Plans Yet</h3>
+                        <p>Add your first financial goal above to get started</p>
+                    </div>
+                `;
+                totalPlansElement.textContent = formatCurrency(0);
+                return;
+            }
+            
+            // Calculate total
+            let total = 0;
+            
+            // Render each plan
+            financialPlans.forEach(plan => {
+                total += plan.amount;
+                
+                const priorityColors = {
+                    low: 'var(--accent)',
+                    medium: 'var(--warning)',
+                    high: 'var(--danger)'
+                };
+                
+                const planElement = document.createElement('div');
+                planElement.className = 'plan-item';
+                planElement.innerHTML = `
+                    <div class="plan-item-info">
+                        <h4>${plan.name}</h4>
+                        <p>Added on ${plan.date} • Priority: 
+                        <span style="color:${priorityColors[plan.priority]}">${plan.priority.charAt(0).toUpperCase() + plan.priority.slice(1)}</span>
+                        </p>
+                    </div>
+                    <div class="plan-amount">${formatCurrency(plan.amount)}</div>
+                    <div class="plan-actions">
+                        <button class="plan-btn edit-btn" data-id="${plan.id}">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="plan-btn delete-btn" data-id="${plan.id}">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                
+                plansContainer.appendChild(planElement);
+            });
+            
+            // Update total
+            totalPlansElement.textContent = formatCurrency(total);
+            
+            // Add event listeners to buttons
+            document.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    deletePlan(id);
+                });
+            });
+            
+            document.querySelectorAll('.edit-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    editPlan(id);
+                });
+            });
+        }
+        
+        // Save plans to localStorage
+        function savePlansToStorage() {
+            localStorage.setItem('ignatiusFinancialPlans', JSON.stringify(financialPlans));
+        }
+        
+        // Load plans from localStorage
+        function loadPlansFromStorage() {
+            const savedPlans = localStorage.getItem('ignatiusFinancialPlans');
+            if (savedPlans) {
+                financialPlans = JSON.parse(savedPlans);
+                renderPlans();
+            }
+        }
+        
+        // Show notification
+        function showNotification(message, type = 'success') {
+            const icon = notification.querySelector('i');
+            const text = notification.querySelector('span');
+            
+            // Set notification content
+            text.textContent = message;
+            
+            // Set icon and color based on type
+            if (type === 'warning') {
+                icon.className = 'fas fa-exclamation-triangle';
+                notification.style.background = 'var(--warning)';
+            } else if (type === 'error') {
+                icon.className = 'fas fa-exclamation-circle';
+                notification.style.background = 'var(--danger)';
+            } else {
+                icon.className = 'fas fa-check-circle';
+                notification.style.background = 'var(--success)';
+            }
+            
+            // Show notification
+            notification.classList.add('show');
+            
+            // Hide after 3 seconds
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Format currency
+        function formatCurrency(amount) {
+            return '$' + amount.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,');
+        }
+        
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
